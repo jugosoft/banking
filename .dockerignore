@@ -1,0 +1,38 @@
+# Dependencies
+node_modules
+package-lock.json
+
+# Output directories
+dist
+.tmp
+coverage
+*.log
+
+# IDE & editor
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation
+*.md
+docs/
+
+# Tests (not needed in production)
+e2e/
+tests/
+karma.conf.js
