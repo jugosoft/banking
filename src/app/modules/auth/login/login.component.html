@@ -4,17 +4,24 @@
 <banking-validation-errors [validationErrors]="validationErrors$ | async"></banking-validation-errors>
 }
 
-<form class="login__form" [formGroup]="formGroup">
+<form class="login__form" [formGroup]="formGroup" novalidate>
   <mat-form-field>
     <mat-label>Username</mat-label>
     <input matInput formControlName="username" placeholder="Enter Username" />
+    @if (formGroup.get('username')?.touched && formGroup.get('username')?.invalid) {
+      <mat-error>{{ getUsernameErrorMessage() }}</mat-error>
+    }
   </mat-form-field>
+
   <mat-form-field>
     <mat-label>Password</mat-label>
     <input matInput formControlName="password" placeholder="Enter Password" />
+    @if (formGroup.get('password')?.touched && formGroup.get('password')?.invalid) {
+      <mat-error>{{ getPasswordErrorMessage() }}</mat-error>
+    }
   </mat-form-field>
 
-  <button mat-button="submit" [disabled]="isSubmiting$ | async" (click)="onSubmit()">
+  <button mat-button type="submit" [disabled]="isSubmiting$ | async" (click)="onSubmit()">
     Войти
   </button>
 </form>

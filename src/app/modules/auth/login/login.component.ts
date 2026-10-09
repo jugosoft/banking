@@ -6,7 +6,12 @@ import {
     OnInit,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+    FormBuilder,
+    FormGroup,
+    Validators,
+    AbstractControl,
+} from '@angular/forms';
 import { select, Store } from '@ngrx/store';
 import { login } from '../store/auth.actions';
 import {
@@ -16,6 +21,15 @@ import {
 import { ILoginForm } from './model/login-form.interface';
 import { Router } from '@angular/router';
 import { LocalStorageService } from '../../../services/local-storage-service/local-storage-service';
+import {
+    usernameValidator,
+    passwordStrengthValidator,
+} from '../../../common/utils/validators';
+import {
+    usernameValidationMessages,
+    passwordValidationMessages,
+    getFirstValidationMessage,
+} from '../../../common/utils/validation-messages';
 
 /**
  * Компонент логина пользователя
@@ -38,6 +52,9 @@ export class LoginComponent implements OnInit {
     public readonly validationErrors$ = this.store.pipe(
         select(selectValidationErrors)
     );
+
+    public readonly usernameValidationMessages = usernameValidationMessages;
+    public readonly passwordValidationMessages = passwordValidationMessages;
 
     public ngOnInit(): void {
         this.initFormGroup();
@@ -67,12 +84,40 @@ export class LoginComponent implements OnInit {
     }
 
     /**
+     * Получение сообщения об ошибке для поля username
+     */
+    public getUsernameErrorMessage(): string {
+        const control = this.formGroup.get('username');
+        if (control?.errors && control.touched) {
+            return getFirstValidationMessage(this.usernameValidationMessages, control.errors);
+        }
+        return '';
+    }
+
+    /**
+     * Получение сообщения об ошибке для поля password
+     */
+    public getPasswordErrorMessage(): string {
+        const control = this.formGroup.get('password');
+        if (control?.errors && control.touched) {
+            return getFirstValidationMessage(this.passwordValidationMessages, control.errors);
+        }
+        return '';
+    }
+
+    /**
      * Инициализация контролов формы и начальных значений
      */
     private initFormGroup(): void {
         this.formGroup = this.formBuilder.group<ILoginForm>({
-            username: this.formBuilder.control('qwedwawwda123wqw', Validators.required),
-            password: this.formBuilder.control('quetdwaddwadwa123', Validators.required),
+            username: this.formBuilder.control(
+                'qwedwawwda123wqw',
+                [Validators.required, usernameValidator()]
+            ),
+            password: this.formBuilder.control(
+                'quetdwaddwadwa123',
+                [Validators.required, passwordStrengthValidator()]
+            ),
         });
     }
 

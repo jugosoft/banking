@@ -1,0 +1,81 @@
+.incoming-invites {
+  &__title {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: 32px 0;
+  }
+
+  &__empty {
+    padding: 32px 0;
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__card {
+    margin: 0;
+  }
+
+  &__card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px !important;
+  }
+
+  &__user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__username {
+    font-weight: 600;
+    font-size: 16px;
+    color: #1a1a1a;
+  }
+
+  &__full-name {
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  &__status-chip {
+    height: 24px;
+    font-size: 14px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__action-btn {
+    min-width: 100px;
+  }
+
+  &__btn-spinner {
+    margin-right: 4px;
+  }
+}

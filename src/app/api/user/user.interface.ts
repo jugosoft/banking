@@ -11,3 +11,21 @@ export interface IUserInfo {
   readonly lastName?: string;
   readonly patronymic?: string;
 }
+
+export interface IInviteUserRequest {
+  username: string;
+}
+
+export interface IInvite {
+  readonly id: number;
+  readonly username: string;
+  readonly fullName: string;
+  readonly status: InviteStatus;
+  readonly createdAt: Date;
+}
+
+export enum InviteStatus {
+  Pending = 'PENDING',
+  Accepted = 'ACCEPTED',
+  Revoked = 'REVOKED'
+}

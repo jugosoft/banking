@@ -1,6 +1,7 @@
 FROM node:20-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
+
 RUN npm ci
 COPY . .
 # Собираем production-билд (код упадет в папку dist/ваше-название-проекта)

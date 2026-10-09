@@ -1,4 +1,4 @@
-<h1 class="mat-h1">Регстрация</h1>
+<h1 class="mat-h1">Регистрация</h1>
 
 @if (validationErrors$ | async) {
 <banking-validation-errors
@@ -6,31 +6,41 @@
 ></banking-validation-errors>
 }
 
-<form class="register__form" [formGroup]="formGroup">
+<form class="register__form" [formGroup]="formGroup" novalidate>
   <mat-form-field>
     <mat-label>Email</mat-label>
-    <input matInput formControlName="email" placeholder="Enter Email" />
+    <input matInput formControlName="email" placeholder="Enter Email" type="email" />
+    @if (formGroup.get('email')?.touched && formGroup.get('email')?.invalid) {
+      <mat-error>{{ getEmailErrorMessage() }}</mat-error>
+    }
   </mat-form-field>
+
   <mat-form-field>
     <mat-label>Username</mat-label>
     <input matInput formControlName="username" placeholder="Enter Username" />
+    @if (formGroup.get('username')?.touched && formGroup.get('username')?.invalid) {
+      <mat-error>{{ getUsernameErrorMessage() }}</mat-error>
+    }
   </mat-form-field>
+
   <mat-form-field>
     <mat-label>Password</mat-label>
     <input matInput formControlName="password" placeholder="Enter Password" />
-    <mat-hint>It should be strong as me</mat-hint>
+    @if (formGroup.get('password')?.touched && formGroup.get('password')?.invalid) {
+      <mat-error>{{ getPasswordErrorMessage() }}</mat-error>
+    }
   </mat-form-field>
+
   <mat-form-field>
     <mat-label>Repeat Password</mat-label>
-    <input
-      matInput
-      formControlName="passwordRepeat"
-      placeholder="Repeat Password"
-    />
+    <input matInput formControlName="passwordRepeat" placeholder="Repeat Password" />
+    @if (formGroup.get('passwordRepeat')?.touched && formGroup.get('passwordRepeat')?.invalid) {
+      <mat-error>{{ getPasswordRepeatErrorMessage() }}</mat-error>
+    }
   </mat-form-field>
 
   <button
-    mat-button="submit"
+    mat-button type="submit"
     [disabled]="isSubmiting$ | async"
     (click)="onSubmit()"
   >

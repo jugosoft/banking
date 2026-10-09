@@ -1,0 +1,67 @@
+<div class="incoming-invites">
+  <h3 class="incoming-invites__title">Входящие приглашения</h3>
+
+  @if (isLoading) {
+    <div class="incoming-invites__loading">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  } @else if (invites.length === 0) {
+    <div class="incoming-invites__empty">
+      Нет входящих приглашений
+    </div>
+  } @else {
+    <div class="incoming-invites__list">
+      @for (invite of invites; track invite.id) {
+        <mat-card class="incoming-invites__card" appearance="outlined">
+          <mat-card-content class="incoming-invites__card-content">
+            <div class="incoming-invites__user-info">
+              <div class="incoming-invites__user-details">
+                <span class="incoming-invites__username">@{{ invite.username }}</span>
+                <span class="incoming-invites__full-name">{{ invite.fullName }}</span>
+              </div>
+
+              <mat-chip
+                class="incoming-invites__status-chip"
+                [color]="getStatusColor(invite.status)"
+              >
+                {{ getStatusLabel(invite.status) }}
+              </mat-chip>
+            </div>
+
+            @if (invite.status === InviteStatus.Pending) {
+              <div class="incoming-invites__actions">
+                <button
+                  mat-stroked-button
+                  color="primary"
+                  class="incoming-invites__action-btn"
+                  (click)="onAccept(invite.id)"
+                  [disabled]="actionInProgress.has(invite.id)"
+                >
+                  @if (actionInProgress.has(invite.id)) {
+                    <mat-spinner diameter="18" class="incoming-invites__btn-spinner"></mat-spinner>
+                  } @else {
+                    Принять
+                  }
+                </button>
+
+                <button
+                  mat-stroked-button
+                  color="warn"
+                  class="incoming-invites__action-btn"
+                  (click)="onRevoke(invite.id)"
+                  [disabled]="actionInProgress.has(invite.id)"
+                >
+                  @if (actionInProgress.has(invite.id)) {
+                    <mat-spinner diameter="18" class="incoming-invites__btn-spinner"></mat-spinner>
+                  } @else {
+                    Отозвать
+                  }
+                </button>
+              </div>
+            }
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

@@ -14,6 +14,18 @@ export class ValidationErrorsComponent {
     @Input() public validationErrors!: IResponseErrors | null;
 
     public get errors(): Array<IError> {
-        return [];
+        if (!this.validationErrors) {
+            return [];
+        }
+
+        const allErrors: IError[] = [];
+
+        for (const _field in this.validationErrors) {
+            if (Object.hasOwn(this.validationErrors, _field)) {
+                allErrors.push(...this.validationErrors[_field]);
+            }
+        }
+
+        return allErrors;
     }
 }

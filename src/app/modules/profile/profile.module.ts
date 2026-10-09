@@ -13,6 +13,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CardLayoutComponent } from "src/app/modules/shared/layouts/card-layout/card-layout.component";
 import { ProfileSectionLayoutComponent } from "src/app/modules/shared/layouts/profile-section-layout/profile-section-layout.component";
 import { NotSpecifiedPipe } from 'src/app/pipes/not-specified.pipe';
+import { InvitesComponent } from './components/invites/invites.component';
 
 @NgModule({
     declarations: [
@@ -31,7 +32,8 @@ import { NotSpecifiedPipe } from 'src/app/pipes/not-specified.pipe';
         MatFormFieldModule,
         MatProgressSpinnerModule,
         CardLayoutComponent,
-        ProfileSectionLayoutComponent
+        ProfileSectionLayoutComponent,
+        InvitesComponent
     ],
     exports: [
         ProfileComponent

@@ -6,6 +6,7 @@ import { SharedModule } from '../shared/shared.module';
 import { MaterialModule } from '../material/material.module';
 import { ValidationErrorsComponent } from '../shared/validation-errors/validation-errors.component';
 import { LoginComponent } from './login/login.component';
+import { PasswordInputComponent } from '../shared/password-input/password-input.component';
 
 @NgModule({
     declarations: [RegisterComponent, LoginComponent],
@@ -15,6 +16,7 @@ import { LoginComponent } from './login/login.component';
         AuthRoutingModule,
         MaterialModule,
         ValidationErrorsComponent,
+        PasswordInputComponent,
     ],
 })
 export class AuthModule { }

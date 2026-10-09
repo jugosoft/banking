@@ -1,0 +1,41 @@
+<div class="invite-user">
+  <h3 class="invite-user__title">Пригласить пользователя</h3>
+
+  <form [formGroup]="inviteForm" (ngSubmit)="onSubmit()" class="invite-user__form">
+    <mat-form-field class="invite-user__field" appearance="outline">
+      <mat-label>Username</mat-label>
+      <input
+        matInput
+        formControlName="username"
+        placeholder="Введите username"
+        type="text"
+        autocomplete="off"
+      />
+
+      @if (usernameControl?.invalid && usernameControl?.touched) {
+        <mat-error>
+          @if (usernameControl?.hasError('required')) {
+            Username обязателен
+          }
+          @if (usernameControl?.hasError('pattern')) {
+            Только буквы, цифры и подчеркивание
+          }
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <button
+      mat-flat-button
+      color="primary"
+      type="submit"
+      class="invite-user__button"
+      [disabled]="inviteForm.invalid || isSubmitting"
+    >
+      @if (isSubmitting) {
+        <mat-spinner diameter="20" class="invite-user__spinner"></mat-spinner>
+      } @else {
+        Пригласить
+      }
+    </button>
+  </form>
+</div>

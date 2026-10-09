@@ -9,6 +9,12 @@ import { IUserInfo } from '@api/user';
 import { selectCurrentUser } from 'src/app/modules/auth/store/auth.selectors';
 import { getCurrentUser } from 'src/app/modules/auth/store/auth.actions';
 
+/**
+ * URL страницы, доступной без авторизации (список вкладов).
+ * Сюда перенаправляются неавторизованные пользователи при фолбэке.
+ */
+const PUBLIC_FALLBACK_URL = '/deposit';
+
 export const authGuard: CanActivateFn = (
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
@@ -31,7 +37,6 @@ export const authGuard: CanActivateFn = (
                 return of(true);
             }
 
-
             store.dispatch(getCurrentUser());
             return store.select(selectCurrentUser).pipe(
                 filter((currentUser): currentUser is IUserInfo => currentUser !== null),
@@ -42,12 +47,17 @@ export const authGuard: CanActivateFn = (
                         return true;
                     }
 
-                    // currentUser === null - не авторизован
-                    router.navigate(['/auth'], { queryParams: { returnUrl: redirectUrl } });
+                    // Неавторизованный пользователь — перенаправляем на публичную страницу
+                    router.navigate([PUBLIC_FALLBACK_URL], {
+                        queryParams: { returnUrl: redirectUrl },
+                    });
                     return false;
                 }),
                 catchError(() => {
-                    router.navigate(['/auth'], { queryParams: { returnUrl: redirectUrl } });
+                    // Ошибка при проверке авторизации — перенаправляем на публичную страницу
+                    router.navigate([PUBLIC_FALLBACK_URL], {
+                        queryParams: { returnUrl: redirectUrl },
+                    });
                     return of(false);
                 })
             );
