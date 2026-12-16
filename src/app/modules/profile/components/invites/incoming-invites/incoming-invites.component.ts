@@ -6,7 +6,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { IInvite, InviteStatus } from '../invite.model';
 import { InvitesService } from '../invites.service';
-import { ToastService } from '../../../../../../../services/toast/toast.service';
 
 @Component({
   selector: 'banking-incoming-invites',
@@ -23,7 +22,7 @@ import { ToastService } from '../../../../../../../services/toast/toast.service'
 })
 export class IncomingInvitesComponent implements OnInit {
   private invitesService = inject(InvitesService);
-  private toastService = inject(ToastService);
+  // private toastService = inject(ToastService);
 
   invites: IInvite[] = [];
   isLoading = true;
@@ -44,7 +43,7 @@ export class IncomingInvitesComponent implements OnInit {
         this.isLoading = false;
       },
       error: () => {
-        this.toastService.error('Ошибка при загрузке приглашений');
+        // this.toastService.error('Ошибка при загрузке приглашений');
         this.isLoading = false;
       }
     });
@@ -62,10 +61,10 @@ export class IncomingInvitesComponent implements OnInit {
           i.id === inviteId ? { ...i, status: InviteStatus.Accepted } : i
         );
         this.actionInProgress.delete(inviteId);
-        this.toastService.success('Приглашение принято');
+        // this.toastService.success('Приглашение принято');
       },
       error: () => {
-        this.toastService.error('Ошибка при принятии приглашения');
+        // this.toastService.error('Ошибка при принятии приглашения');
         this.actionInProgress.delete(inviteId);
       }
     });
@@ -83,10 +82,10 @@ export class IncomingInvitesComponent implements OnInit {
           i.id === inviteId ? { ...i, status: InviteStatus.Revoked } : i
         );
         this.actionInProgress.delete(inviteId);
-        this.toastService.success('Приглашение отозвано');
+        // this.toastService.success('Приглашение отозвано');
       },
       error: () => {
-        this.toastService.error('Ошибка при отмене приглашения');
+        // this.toastService.error('Ошибка при отмене приглашения');
         this.actionInProgress.delete(inviteId);
       }
     });

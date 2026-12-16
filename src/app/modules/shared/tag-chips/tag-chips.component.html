@@ -1,0 +1,12 @@
+@if (tags.length) {
+<div class="tag-chips__container">
+  <div class="tag-chips__label">МЕТКИ</div>
+  <div class="tag-chips__list">
+    @for (tag of tags; track tag.id) {
+    <span class="tag-chips__chip" [style.background-color]="tag.color" [style.color]="getChipTextColor(tag.color)">
+      {{ tag.shortName }}
+    </span>
+    }
+  </div>
+</div>
+}

@@ -1,0 +1,81 @@
+@if (loading()) {
+<div class="timeline__loading">
+  <mat-spinner />
+</div>
+} @else if (error()) {
+<div class="timeline__error">
+  Не удалось загрузить данные
+</div>
+} @else {
+<header class="timeline__header">
+  <div class="timeline__summary">
+    <span class="timeline__summary-title">Вклады</span>
+    <span class="timeline__summary-count">{{ depositCount }} шт.</span>
+    <span class="timeline__summary-total">{{ formatCurrency(totalAmount) }}</span>
+  </div>
+</header>
+
+<div class="timeline__viewport" #viewport>
+  <div class="timeline__grid">
+    <div class="timeline__row timeline__header-row">
+      <div class="timeline__row-label timeline__row-label--fixed"></div>
+      <div class="timeline__grid-header">
+        @for (month of months; track month.year + '-' + month.month) {
+        <div class="timeline__month-header" [class.timeline__month-header--current]="isCurrentMonth(month)"
+          [class.timeline__month-header--has-events]="month.depositsEnding.length > 0"
+          [matTooltip]="month | monthTooltip" (click)="onMonthClick(month)">
+          <span class="timeline__month-number">
+            {{ month.month | shortMonth }}
+            @if (month.depositsEnding.length > 0) {
+            ({{ month.depositsEnding.length }})
+            }
+          </span>
+          <span class="timeline__month-year">{{ month.year }}</span>
+
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Deposit rows -->
+    @for (timelineDeposit of timelineDeposits; track timelineDeposit.deposit.id) {
+    <div class="timeline__row timeline__deposit-row">
+      <div class="timeline__row-label timeline__row-label--fixed">
+        <span class="timeline__row-label-bank">{{ timelineDeposit.deposit.bank.shortName }}</span>
+        @if (timelineDeposit.tags.length > 0) {
+        <div class="timeline__row-tags">
+          @for (tag of timelineDeposit.tags; track tag.id) {
+          <mat-chip class="timeline__tag" [style.background-color]="tag.color ?? '#999999'"
+            [style.color]="getChipTextColor(tag.color ?? '#999999')">
+            {{ tag.shortName }}
+          </mat-chip>
+          }
+        </div>
+        }
+        <span class="timeline__row-label-amount">{{ formatCurrency(timelineDeposit.deposit.amount) }}</span>
+      </div>
+      <div class="timeline__grid-body">
+        @for (month of months; track month.year + '-' + month.month) {
+        <div class="timeline__month-cell" [class.timeline__month-cell--current]="isCurrentMonth(month)"></div>
+        }
+
+        <!-- Deposit bar -->
+        <div class="timeline__bar" [style]="getDepositBarStyle(timelineDeposit)"
+          [style.background]="getDepositBarColor(timelineDeposit.deposit)"
+          [matTooltip]="timelineDeposit.deposit | depositTooltip" (click)="onDepositClick(timelineDeposit.deposit)">
+          <span class="timeline__bar-text">
+            {{ timelineDeposit.deposit.name }}
+          </span>
+        </div>
+      </div>
+    </div>
+    }
+
+    @if (timelineDeposits.length === 0) {
+    <div class="timeline__empty">
+      Нет активных вкладов
+    </div>
+    }
+  </div>
+</div>
+}

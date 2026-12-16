@@ -12,6 +12,11 @@ export const depositRoutes: Routes = [
         data: { title: 'Изменение вклада' },
     },
     {
+        path: 'timeline',
+        loadComponent: () => import('./deposit-timeline/deposit-timeline.component').then(m => m.DepositTimelineComponent),
+        data: { title: 'Диаграмма закрытий' },
+    },
+    {
         path: '',
         loadComponent: () => import('./deposit-list/deposit-list.component').then(m => m.DepositListComponent),
         data: { title: 'Вклады' },
