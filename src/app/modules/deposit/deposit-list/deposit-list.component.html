@@ -5,7 +5,8 @@
 } @else {
 <div class="deposit-list__container">
   <header class="deposit-list__header">
-    <banking-create-button (click)="onCreateDeposit()">Создать новый вклад</banking-create-button>
+    <button mat-flat-button (click)="onCreateDeposit()">Создать новый вклад</button>
+    <button mat-flat-button (click)="onDepositTimeline()">Диаграмма закрытий</button>
   </header>
 
   <!-- Фильтр по банкам -->

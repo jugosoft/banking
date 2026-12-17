@@ -17,6 +17,7 @@ import { ScrollTriggerDirective } from 'src/app/common/directives/scroll.directi
 import { DepositCardComponent } from '../../shared/deposit-card/deposit-card.component';
 import { EmptyState } from '../../home/empty-state/empty-state';
 import { CreateButtonComponent } from '../../banking-ui/create-button/create-button.component';
+import { MatAnchor } from '@angular/material/button';
 
 @Component({
     selector: 'app-deposit-list',
@@ -28,7 +29,8 @@ import { CreateButtonComponent } from '../../banking-ui/create-button/create-but
         ScrollTriggerDirective,
         EmptyState,
         DepositCardComponent,
-        CreateButtonComponent
+        CreateButtonComponent,
+        MatAnchor
     ],
     templateUrl: './deposit-list.component.html',
     styleUrl: './deposit-list.component.scss',
@@ -55,6 +57,11 @@ export class DepositListComponent extends BaseListComponent<IDeposit, IDepositLi
 
     public onCreateDeposit(): void {
         void this.router.navigate(['/deposit', 'create']);
+    }
+
+
+    public onDepositTimeline(): void {
+        void this.router.navigate(['/deposit', 'timeline']);
     }
 
     public selectBank(bankId: number | null): void {
