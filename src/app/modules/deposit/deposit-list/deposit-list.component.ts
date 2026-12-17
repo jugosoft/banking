@@ -16,7 +16,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ScrollTriggerDirective } from 'src/app/common/directives/scroll.directive';
 import { DepositCardComponent } from '../../shared/deposit-card/deposit-card.component';
 import { EmptyState } from '../../home/empty-state/empty-state';
-import { CreateButtonComponent } from '../../banking-ui/create-button/create-button.component';
 import { MatAnchor } from '@angular/material/button';
 
 @Component({
@@ -29,7 +28,6 @@ import { MatAnchor } from '@angular/material/button';
         ScrollTriggerDirective,
         EmptyState,
         DepositCardComponent,
-        CreateButtonComponent,
         MatAnchor
     ],
     templateUrl: './deposit-list.component.html',

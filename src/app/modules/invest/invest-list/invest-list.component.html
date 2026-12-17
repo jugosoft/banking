@@ -6,7 +6,7 @@
 <div class="invest-list__container">
     @let invests = invests$ | async;
     <header class="invest-list__header">
-        <banking-create-button (click)="onCreateInvest()">Завести инвестицию</banking-create-button>
+        <button mat-flat-button (click)="onCreateInvest()">Завести инвестицию</button>
     </header>
 
     @if (invests?.length === 0) {

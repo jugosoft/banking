@@ -12,7 +12,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ScrollTriggerDirective } from 'src/app/common/directives/scroll.directive';
 import { EmptyState } from '../../home/empty-state/empty-state';
 import { InvestCardComponent } from '../../shared/invest-card/invest-card.component';
-import { CreateButtonComponent } from '../../banking-ui/create-button/create-button.component';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
     selector: 'app-invest-list',
@@ -22,7 +22,7 @@ import { CreateButtonComponent } from '../../banking-ui/create-button/create-but
         MatProgressSpinnerModule,
         EmptyState,
         InvestCardComponent,
-        CreateButtonComponent,
+        MatButtonModule,
         ScrollTriggerDirective,
     ],
     templateUrl: './invest-list.component.html',
